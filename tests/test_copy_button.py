@@ -27,7 +27,7 @@ def test_it_carries_no_text_of_its_own_which_qt_would_draw_beside_the_icon_not_i
     assert copy_button("Copy prompt").text() == ""
 
 
-def test_it_brightens_while_the_cursor_is_over_it_through_qts_active_picture_since_a_stylesheet_cannot_recolor_a_drawn_icon(qapp):
+def test_it_brightens_while_the_cursor_is_over_it_through_qts_active_icon_mode_since_a_stylesheet_cannot_recolor_a_drawn_icon(qapp):
     button = copy_button("Copy prompt")
     icon = button.icon()
 
