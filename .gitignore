@@ -33,7 +33,7 @@ htmlcov/
 *.log
 *.log.1
 
-# The pictures each launcher's loading screen shows at the click, which the
+# The images each launcher's loading screen shows at the click, which the
 # app's own loading screen leaves at every start.
 *launcher.screen/
 
