@@ -14,6 +14,7 @@ from shared_ui.colors import (
     TEXT_PRIMARY,
     TEXT_SECONDARY,
 )
+from shared_ui.copied import show_the_check_mark
 from shared_ui.fonts import FONT_UI, SIZE_BODY, SIZE_HEADING
 from shared_ui.icon_button import fill_square_with_icon
 from shared_ui.icons import icon_pixmap
@@ -42,6 +43,7 @@ def copy_button(accessible_name: str) -> QPushButton:
     icon.addPixmap(icon_pixmap("copy", mark, TEXT_MUTED), QIcon.Mode.Normal)
     icon.addPixmap(icon_pixmap("copy", mark, TEXT_SECONDARY), QIcon.Mode.Active)
     button.setIcon(icon)
+    button.clicked.connect(lambda: show_the_check_mark(button, color=TEXT_SECONDARY))
     return button
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 
 import pytest
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -13,7 +14,8 @@ from PySide6.QtWidgets import (
     QSlider,
     QWidget,
 )
-from shared_ui.icons import qt_icon
+from shared_ui.colors import TEXT_SECONDARY
+from shared_ui.icons import icon_pixmap, qt_icon
 from shared_ui.palette import PREVIEW_INK
 from shared_ui.preview import Preview
 from shared_ui.tick_control import TickControl
@@ -693,6 +695,19 @@ class TestCopying:
         find_copy_button(app.positive_prompt.parent()).click()
 
         assert QApplication.clipboard().text() == "space robo dino demon monster, bone armor"
+
+    def test_a_copy_button_shows_the_check_mark_for_about_a_second_and_then_the_copy_mark_again(self, app):
+        button = find_copy_button(app.positive_prompt.parent())
+        side = button.iconSize().width()
+        before = button.icon().pixmap(side, side).toImage()
+
+        button.click()
+        shown = button.icon().pixmap(side, side).toImage()
+        back, = button.findChildren(QTimer)
+        back.timeout.emit()
+
+        assert shown == icon_pixmap("check", side, TEXT_SECONDARY).toImage()
+        assert button.icon().pixmap(side, side).toImage() == before
 
     def test_each_prompt_has_its_own_copy_button(self, app):
         find_copy_button(app.negative_prompt.parent()).click()
